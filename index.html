@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khushzabon Language School – Dushanbe</title>
+  <meta name="description" content="Khushzabon Language School in Dushanbe offers English, Russian, Chinese language courses and school preparation programs for all levels." />
+  <meta name="keywords" content="language school Dushanbe, English courses Dushanbe, Russian courses, Chinese language, school preparation, Khushzabon, мактаби забон Душанбе, забономӯзӣ" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0a1f4e; --blue: #1a4ba0; --sky: #3a7bd5;
+      --accent: #f0c040; --white: #ffffff; --off-white: #f4f7fc;
+      --light-blue: #e8effa; --text: #1a2340; --muted: #5a6a8a;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 5%; background: rgba(10,31,78,0.97);
+      backdrop-filter: blur(10px); box-shadow: 0 2px 20px rgba(0,0,0,0.18);
+      gap: .5rem; flex-wrap: wrap;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--white); }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    nav ul a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color .2s; }
+    nav ul a:hover { color: var(--accent); }
+    .nav-cta { background: var(--accent); color: var(--navy) !important; padding: .4rem 1rem; border-radius: 6px; font-weight: 700 !important; }
+    .nav-cta:hover { background: #ffd060 !important; }
+
+    .lang-switcher { display: flex; gap: .4rem; align-items: center; }
+    .lang-btn {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.7); padding: .3rem .65rem; border-radius: 5px;
+      font-size: .78rem; font-weight: 700; cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+      font-family: 'DM Sans', sans-serif; letter-spacing: .5px;
+    }
+    .lang-btn:hover, .lang-btn.active { background: var(--accent); color: var(--navy); border-color: var(--accent); }
+
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, var(--sky) 100%);
+      display: flex; align-items: center; position: relative; overflow: hidden;
+      padding: 8rem 5% 4rem;
+    }
+    .hero-bg-shapes { position: absolute; inset: 0; pointer-events: none; }
+    .hero-bg-shapes::before { content: ''; position: absolute; top: -120px; right: -120px; width: 520px; height: 520px; border-radius: 50%; background: rgba(255,255,255,0.04); }
+    .hero-bg-shapes::after { content: ''; position: absolute; bottom: -80px; left: 10%; width: 300px; height: 300px; border-radius: 50%; background: rgba(240,192,64,0.07); }
+    .hero-content { position: relative; max-width: 650px; }
+    .hero-badge { display: inline-block; background: rgba(240,192,64,0.15); border: 1px solid rgba(240,192,64,0.4); color: var(--accent); font-size: 0.78rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: .4rem 1rem; border-radius: 99px; margin-bottom: 1.4rem; animation: fadeUp .7s ease both; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.15; color: var(--white); animation: fadeUp .7s .15s ease both; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .hero-sub { margin-top: 1.2rem; font-size: 1.05rem; color: rgba(255,255,255,0.75); line-height: 1.7; max-width: 520px; animation: fadeUp .7s .3s ease both; }
+    .hero-actions { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp .7s .45s ease both; }
+    .btn-primary { display: inline-block; padding: .85rem 2rem; background: var(--accent); color: var(--navy); font-weight: 700; font-size: 0.97rem; border-radius: 8px; text-decoration: none; transition: transform .15s, box-shadow .15s; box-shadow: 0 4px 20px rgba(240,192,64,0.35); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(240,192,64,0.45); }
+    .btn-outline { display: inline-block; padding: .85rem 2rem; border: 2px solid rgba(255,255,255,0.4); color: var(--white); font-weight: 500; font-size: 0.97rem; border-radius: 8px; text-decoration: none; transition: border-color .15s, background .15s; }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+    .hero-stats { margin-top: 3.5rem; display: flex; gap: 2.5rem; flex-wrap: wrap; animation: fadeUp .7s .6s ease both; }
+    .stat strong { display: block; font-size: 2rem; font-weight: 700; color: var(--accent); }
+    .stat span { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+
+    section { padding: 5rem 5%; }
+    .section-label { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--sky); margin-bottom: .6rem; }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 900; color: var(--navy); line-height: 1.2; margin-bottom: 1rem; }
+    .section-intro { color: var(--muted); font-size: 1.05rem; line-height: 1.7; max-width: 560px; }
+
+    #about { background: var(--off-white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 2.5rem; }
+    .about-visual { background: linear-gradient(135deg, var(--navy), var(--sky)); border-radius: 20px; min-height: 360px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .about-visual::after { content: '🌐'; font-size: 9rem; opacity: 0.15; position: absolute; }
+    .about-visual-inner { position: relative; z-index: 1; text-align: center; color: white; padding: 2rem; }
+    .about-visual-inner h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: .5rem; }
+    .about-visual-inner p { opacity: .75; font-size: .9rem; }
+    .about-pills { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+    .pill { background: var(--light-blue); color: var(--blue); padding: .4rem .9rem; border-radius: 99px; font-size: .82rem; font-weight: 600; }
+
+    #courses { background: var(--white); }
+    .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .course-card { background: var(--off-white); border-radius: 16px; padding: 2rem; border: 2px solid transparent; transition: border-color .2s, transform .2s, box-shadow .2s; }
+    .course-card:hover { border-color: var(--sky); transform: translateY(-4px); box-shadow: 0 12px 35px rgba(58,123,213,0.12); }
+    .course-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 1rem; }
+    .course-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: .5rem; }
+    .course-card p { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+    .course-tag { margin-top: 1rem; display: inline-block; font-size: .75rem; font-weight: 600; background: var(--light-blue); color: var(--blue); padding: .25rem .7rem; border-radius: 99px; }
+
+    #why { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); }
+    #why h2 { color: var(--white); }
+    #why .section-label { color: var(--accent); }
+    #why .section-intro { color: rgba(255,255,255,0.65); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .why-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 1.8rem; text-align: center; transition: background .2s; }
+    .why-card:hover { background: rgba(255,255,255,0.12); }
+    .why-card .icon { font-size: 2.2rem; margin-bottom: .8rem; }
+    .why-card h4 { color: var(--accent); font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }
+    .why-card p { color: rgba(255,255,255,0.6); font-size: .88rem; line-height: 1.6; }
+
+    #contact { background: var(--off-white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.5rem; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; background: white; padding: 1.4rem; border-radius: 14px; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+    .contact-item .ci-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--light-blue); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .contact-item h4 { font-weight: 700; font-size: .9rem; color: var(--navy); margin-bottom: .2rem; }
+    .contact-item p, .contact-item a { font-size: .9rem; color: var(--muted); text-decoration: none; }
+    .contact-item a:hover { color: var(--blue); }
+    .contact-form { background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 4px 30px rgba(0,0,0,0.07); }
+    .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: .85rem; font-weight: 600; color: var(--navy); margin-bottom: .4rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: .75rem 1rem; border: 1.5px solid #d8e3f0; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: .93rem; color: var(--text); outline: none; transition: border-color .2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--sky); }
+    .form-group textarea { min-height: 100px; resize: vertical; }
+    .form-submit { width: 100%; padding: .9rem; background: var(--blue); color: white; border: none; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background .2s, transform .15s; }
+    .form-submit:hover { background: var(--navy); transform: translateY(-1px); }
+
+    footer { background: var(--navy); color: rgba(255,255,255,0.5); text-align: center; padding: 2rem 5%; font-size: .88rem; }
+    footer strong { color: var(--accent); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Khush<span>zabon</span></div>
+  <ul>
+    <li><a href="#home" data-i18n="nav_home">Home</a></li>
+    <li><a href="#about" data-i18n="nav_about">About</a></li>
+    <li><a href="#courses" data-i18n="nav_courses">Courses</a></li>
+    <li><a href="#why" data-i18n="nav_why">Why Us</a></li>
+    <li><a href="#games" data-i18n="nav_games">Games</a></li>
+    <li><a href="#contact" class="nav-cta" data-i18n="nav_enrol">Enrol Now</a></li>
+  </ul>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" onclick="setLang('tg')">TJ</button>
+  </div>
+</nav>
+
+<section id="home">
+  <div class="hero-bg-shapes"></div>
+  <div class="hero-content">
+    <div class="hero-badge">📍 Dushanbe, Tajikistan</div>
+    <h1 data-i18n="hero_title">Speak the World's <em>Languages</em></h1>
+    <p class="hero-sub" data-i18n="hero_sub">Khushzabon Language School offers expert-led courses in English, Russian, and Chinese — plus school preparation programs for students of all ages.</p>
+    <div class="hero-actions">
+      <a href="#courses" class="btn-primary" data-i18n="hero_btn1">Explore Courses</a>
+      <a href="#contact" class="btn-outline" data-i18n="hero_btn2">Contact Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>4+</strong><span data-i18n="stat1">Languages Taught</span></div>
+      <div class="stat"><strong>100%</strong><span data-i18n="stat2">Qualified Teachers</span></div>
+      <div class="stat"><strong data-i18n="stat3a">All</strong><span data-i18n="stat3b">Ages Welcome</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label" data-i18n="about_label">About Us</div>
+  <h2 data-i18n="about_title">Your Gateway to Global Communication</h2>
+  <p class="section-intro" data-i18n="about_intro">Based in the heart of Dushanbe, Khushzabon is dedicated to empowering students with language skills that open doors to new opportunities.</p>
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-visual-inner">
+        <h3>Khushzabon</h3>
+        <p data-i18n="about_visual_sub">Language School · Dushanbe</p>
+      </div>
+    </div>
+    <div>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:1.2rem;" data-i18n="about_p1">At Khushzabon, we believe every person has the potential to become a confident multilingual communicator.</p>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem;" data-i18n="about_p2">Whether you're a complete beginner or preparing for academic exams, we have a course tailored to your goals.</p>
+      <div class="about-pills">
+        <span class="pill" data-i18n="pill1">Small Classes</span>
+        <span class="pill" data-i18n="pill2">Expert Teachers</span>
+        <span class="pill" data-i18n="pill3">Flexible Schedules</span>
+        <span class="pill" data-i18n="pill4">All Levels</span>
+        <span class="pill" data-i18n="pill5">Dushanbe Based</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="courses">
+  <div class="section-label" data-i18n="courses_label">Our Courses</div>
+  <h2 data-i18n="courses_title">Find the Right Course for You</h2>
+  <p class="section-intro" data-i18n="courses_intro">From beginner English to school readiness, our programmes are designed for real results.</p>
+  <div class="courses-grid">
+    <div class="course-card">
+      <div class="course-icon" style="background:#e8f0fe;">🇬🇧</div>
+      <h3 data-i18n="c1_title">English for Beginners</h3>
+      <p data-i18n="c1_desc">Start from scratch and build confident everyday English communication skills through practical, engaging lessons.</p>
+      <span class="course-tag" data-i18n="c1_tag">Beginner Friendly</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon" style="background:#fce8e8;">🇷🇺</div>
+      <h3 data-i18n="c2_title">Russian Language Course</h3>
+      <p data-i18n="c2_desc">Master the Russian language with structured grammar, vocabulary, and conversation practice.</p>
+      <span class="course-tag" data-i18n="c2_tag">All Levels</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon" style="background:#fff3e0;">🇨🇳</div>
+      <h3 data-i18n="c3_title">Chinese Language Course</h3>
+      <p data-i18n="c3_desc">Learn Mandarin Chinese — one of the world's most spoken languages — from pronunciation to reading and writing.</p>
+      <span class="course-tag" data-i18n="c3_tag">All Levels</span>
+    </div>
+    <div class="course-card">
+      <div class="course-icon" style="background:#e8f5e9;">📚</div>
+      <h3 data-i18n="c4_title">School Preparation</h3>
+      <p data-i18n="c4_desc">Help your child succeed academically with our structured school prep programme covering core subjects and study skills.</p>
+      <span class="course-tag" data-i18n="c4_tag">Children &amp; Teens</span>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="section-label" data-i18n="why_label">Why Khushzabon</div>
+  <h2 data-i18n="why_title">The Smart Choice for Language Learning</h2>
+  <p class="section-intro" data-i18n="why_intro">We combine modern teaching methods with a caring, supportive environment.</p>
+  <div class="why-grid">
+    <div class="why-card"><div class="icon">🎯</div><h4 data-i18n="w1_title">Goal-Oriented Learning</h4><p data-i18n="w1_desc">Every lesson is structured around your personal goals and measurable progress.</p></div>
+    <div class="why-card"><div class="icon">👩‍🏫</div><h4 data-i18n="w2_title">Expert Instructors</h4><p data-i18n="w2_desc">Our teachers are experienced, passionate, and trained in modern language pedagogy.</p></div>
+    <div class="why-card"><div class="icon">🕐</div><h4 data-i18n="w3_title">Flexible Timetables</h4><p data-i18n="w3_desc">Morning, afternoon, and evening classes to fit around your schedule.</p></div>
+    <div class="why-card"><div class="icon">🌍</div><h4 data-i18n="w4_title">Real-World Focus</h4><p data-i18n="w4_desc">Practical conversation skills you can use from day one, not just theory.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label" data-i18n="ct_label">Get in Touch</div>
+  <h2 data-i18n="ct_title">Ready to Start Learning?</h2>
+  <p class="section-intro" data-i18n="ct_intro">Contact us today to enrol or ask any questions about our courses.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item"><div class="ci-icon">📞</div><div><h4 data-i18n="ct_ph_lbl">Phone / WhatsApp</h4><a href="tel:+992948600600">+992 948 600 600</a></div></div>
+      <div class="contact-item"><div class="ci-icon">📍</div><div><h4 data-i18n="ct_loc_lbl">Location</h4><p data-i18n="ct_loc_val">Dushanbe, Tajikistan</p></div></div>
+      <div class="contact-item"><div class="ci-icon">🕐</div><div><h4 data-i18n="ct_hrs_lbl">Working Hours</h4><p data-i18n="ct_hrs_val">Monday – Saturday: 8:00 AM – 8:00 PM</p></div></div>
+      <div class="contact-item"><div class="ci-icon">🎓</div><div><h4 data-i18n="ct_crs_lbl">Courses Available</h4><p data-i18n="ct_crs_val">English · Russian · Chinese · School Prep</p></div></div>
+    </div>
+    <div class="contact-form">
+      <h3 data-i18n="f_title">Send Us a Message</h3>
+      <div class="form-group"><label data-i18n="f_name">Full Name</label><input type="text" id="f-name-ph" placeholder="Your name" /></div>
+      <div class="form-group"><label data-i18n="f_phone">Phone Number</label><input type="tel" placeholder="+992 ..." /></div>
+      <div class="form-group">
+        <label data-i18n="f_course">Course of Interest</label>
+        <select>
+          <option value="" data-i18n="f_select">Select a course</option>
+          <option data-i18n="c1_title">English for Beginners</option>
+          <option data-i18n="c2_title">Russian Language Course</option>
+          <option data-i18n="c3_title">Chinese Language Course</option>
+          <option data-i18n="c4_title">School Preparation</option>
+        </select>
+      </div>
+      <div class="form-group"><label data-i18n="f_msg">Message (optional)</label><textarea id="f-msg-ph" placeholder="Any questions or requests?"></textarea></div>
+      <button class="form-submit" data-i18n="f_submit" onclick="handleSubmit()">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- GAMES SECTION -->
+<section id="games" style="background:var(--off-white);padding:5rem 5%;">
+  <div class="section-label" data-i18n="games_label">Learn & Play</div>
+  <h2 data-i18n="games_title">English Learning Games</h2>
+  <p class="section-intro" data-i18n="games_intro">Practice English vocabulary and test your skills with our fun interactive games.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:2.5rem;">
+
+    <!-- GAME 1: Vocabulary Flashcards -->
+    <div style="background:white;border-radius:20px;padding:2rem;box-shadow:0 4px 30px rgba(0,0,0,0.08);border:2px solid transparent;" id="vocab-card-wrap">
+      <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;">
+        <div style="width:44px;height:44px;border-radius:12px;background:var(--light-blue);display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🃏</div>
+        <div><h3 style="font-family:'Playfair Display',serif;color:var(--navy);font-size:1.1rem;" data-i18n="g1_title">Vocabulary Flashcards</h3><p style="font-size:.8rem;color:var(--muted);" data-i18n="g1_sub">Flip cards to learn new words</p></div>
+      </div>
+      <div id="flashcard" onclick="flipCard()" style="cursor:pointer;min-height:160px;background:linear-gradient(135deg,var(--navy),var(--sky));border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;padding:1.5rem;text-align:center;transition:transform .3s;user-select:none;position:relative;">
+        <div id="fc-emoji" style="font-size:2.8rem;margin-bottom:.5rem;"></div>
+        <div id="fc-front" style="font-size:1.5rem;font-weight:700;font-family:'Playfair Display',serif;"></div>
+        <div id="fc-back" style="display:none;font-size:1rem;margin-top:.5rem;opacity:.9;line-height:1.5;"></div>
+        <div style="position:absolute;bottom:.8rem;right:1rem;font-size:.72rem;opacity:.5;" data-i18n="fc_tap">Tap to flip</div>
+      </div>
+      <div style="display:flex;gap:.8rem;margin-top:1rem;align-items:center;">
+        <button onclick="prevCard()" style="flex:1;padding:.65rem;border:2px solid var(--light-blue);background:white;color:var(--blue);border-radius:8px;font-weight:700;cursor:pointer;font-size:.9rem;transition:background .2s;" onmouseover="this.style.background='var(--light-blue)'" onmouseout="this.style.background='white'">← <span data-i18n="fc_prev">Prev</span></button>
+        <span id="fc-counter" style="color:var(--muted);font-size:.85rem;white-space:nowrap;"></span>
+        <button onclick="nextCard()" style="flex:1;padding:.65rem;background:var(--blue);color:white;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:.9rem;transition:background .2s;" onmouseover="this.style.background='var(--navy)'" onmouseout="this.style.background='var(--blue)'"><span data-i18n="fc_next">Next</span> →</button>
+      </div>
+      <div style="margin-top:1rem;">
+        <div style="font-size:.82rem;font-weight:600;color:var(--navy);margin-bottom:.5rem;" data-i18n="fc_match">🎯 Match the word!</div>
+        <div id="match-options" style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;"></div>
+        <div id="match-result" style="margin-top:.6rem;font-size:.88rem;font-weight:700;text-align:center;min-height:1.2rem;"></div>
+      </div>
+    </div>
+
+    <!-- GAME 2: Basic English Test -->
+    <div style="background:white;border-radius:20px;padding:2rem;box-shadow:0 4px 30px rgba(0,0,0,0.08);border:2px solid transparent;" id="test-card-wrap">
+      <div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;">
+        <div style="width:44px;height:44px;border-radius:12px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">📝</div>
+        <div><h3 style="font-family:'Playfair Display',serif;color:var(--navy);font-size:1.1rem;" data-i18n="g2_title">Basic English Test</h3><p style="font-size:.8rem;color:var(--muted);" data-i18n="g2_sub">10 questions — test your English!</p></div>
+      </div>
+      <div id="test-area">
+        <div id="test-start-screen" style="text-align:center;padding:1.5rem 0;">
+          <div style="font-size:3rem;margin-bottom:.8rem;">🎓</div>
+          <p style="color:var(--muted);font-size:.95rem;line-height:1.6;margin-bottom:1.5rem;" data-i18n="test_desc">Answer 10 questions covering vocabulary, grammar, and sentences. See your score at the end!</p>
+          <button onclick="startTest()" style="padding:.8rem 2rem;background:var(--blue);color:white;border:none;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='var(--navy)'" onmouseout="this.style.background='var(--blue)'" data-i18n="test_start">Start Test →</button>
+        </div>
+        <div id="test-question-screen" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+            <span id="q-num" style="font-size:.82rem;font-weight:700;color:var(--sky);"></span>
+            <span id="q-score-live" style="font-size:.82rem;color:var(--muted);"></span>
+          </div>
+          <div id="progress-bar-wrap" style="height:6px;background:var(--light-blue);border-radius:99px;margin-bottom:1.2rem;">
+            <div id="progress-bar" style="height:100%;background:var(--sky);border-radius:99px;transition:width .3s;width:0%;"></div>
+          </div>
+          <p id="q-text" style="font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:1.2rem;line-height:1.5;"></p>
+          <div id="q-options" style="display:flex;flex-direction:column;gap:.6rem;"></div>
+          <div id="q-feedback" style="margin-top:.8rem;font-size:.88rem;font-weight:700;text-align:center;min-height:1.2rem;"></div>
+        </div>
+        <div id="test-result-screen" style="display:none;text-align:center;padding:1rem 0;">
+          <div id="result-emoji" style="font-size:3.5rem;margin-bottom:.5rem;"></div>
+          <div id="result-score" style="font-size:2rem;font-weight:900;font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:.3rem;"></div>
+          <div id="result-msg" style="color:var(--muted);font-size:.95rem;margin-bottom:1.5rem;"></div>
+          <button onclick="restartTest()" style="padding:.75rem 1.8rem;background:var(--blue);color:white;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:.95rem;" data-i18n="test_retry">Try Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <strong>Khushzabon Language School</strong> · Dushanbe, Tajikistan · <a href="tel:+992948600600" style="color:var(--accent);">+992 948 600 600</a></p>
+  <p style="margin-top:.4rem;font-size:.8rem;" data-i18n="ft_tag">Empowering students through language since day one.</p>
+</footer>
+
+<script>
+// ── VOCABULARY FLASHCARD GAME ──
+const vocab = [
+  {emoji:"🍎", word:"Apple", meaning:"A red or green fruit", example:"I eat an apple every day."},
+  {emoji:"📚", word:"Book", meaning:"Pages with writing to read", example:"She reads a book at night."},
+  {emoji:"🏠", word:"House", meaning:"A building where people live", example:"My house has three rooms."},
+  {emoji:"🌊", word:"Water", meaning:"A clear liquid we drink", example:"Please give me some water."},
+  {emoji:"🌙", word:"Moon", meaning:"The bright object in the night sky", example:"The moon is very beautiful tonight."},
+  {emoji:"🐶", word:"Dog", meaning:"A common pet animal", example:"My dog loves to play outside."},
+  {emoji:"☀️", word:"Sun", meaning:"The star that gives us light and warmth", example:"The sun rises in the morning."},
+  {emoji:"✈️", word:"Airplane", meaning:"A vehicle that flies in the sky", example:"We took an airplane to London."},
+  {emoji:"🌸", word:"Flower", meaning:"The colourful part of a plant", example:"She gave me a beautiful flower."},
+  {emoji:"🎵", word:"Music", meaning:"Organised sound that is pleasant to hear", example:"I love listening to music."},
+  {emoji:"🏔️", word:"Mountain", meaning:"A very tall area of land", example:"We climbed the mountain together."},
+  {emoji:"🚗", word:"Car", meaning:"A vehicle with four wheels", example:"He drives his car to work."},
+  {emoji:"👨‍🍳", word:"Cook", meaning:"A person who prepares food", example:"The cook made a delicious meal."},
+  {emoji:"📱", word:"Phone", meaning:"A device used to call and message people", example:"She checked her phone for messages."},
+  {emoji:"🌍", word:"World", meaning:"The planet we live on", example:"English is spoken around the world."},
+];
+
+let fcIndex = 0, fcFlipped = false;
+
+function showCard(i) {
+  fcFlipped = false;
+  const c = vocab[i];
+  document.getElementById('fc-emoji').textContent = c.emoji;
+  document.getElementById('fc-front').textContent = c.word;
+  const back = document.getElementById('fc-back');
+  back.innerHTML = `<strong>${c.meaning}</strong><br><em>"${c.example}"</em>`;
+  back.style.display = 'none';
+  document.getElementById('fc-front').style.display = 'block';
+  document.getElementById('fc-counter').textContent = `${i+1} / ${vocab.length}`;
+  renderMatchOptions(i);
+  document.getElementById('match-result').textContent = '';
+}
+
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  const card = document.getElementById('flashcard');
+  card.style.transform = fcFlipped ? 'scale(0.97)' : 'scale(1)';
+  setTimeout(() => { card.style.transform = 'scale(1)'; }, 150);
+  document.getElementById('fc-front').style.display = fcFlipped ? 'none' : 'block';
+  document.getElementById('fc-back').style.display = fcFlipped ? 'block' : 'none';
+}
+
+function nextCard() { fcIndex = (fcIndex + 1) % vocab.length; showCard(fcIndex); }
+function prevCard() { fcIndex = (fcIndex - 1 + vocab.length) % vocab.length; showCard(fcIndex); }
+
+function renderMatchOptions(correct) {
+  const opts = [correct];
+  while (opts.length < 4) {
+    const r = Math.floor(Math.random() * vocab.length);
+    if (!opts.includes(r)) opts.push(r);
+  }
+  opts.sort(() => Math.random() - 0.5);
+  const container = document.getElementById('match-options');
+  container.innerHTML = '';
+  opts.forEach(idx => {
+    const btn = document.createElement('button');
+    btn.textContent = vocab[idx].meaning.substring(0, 30) + (vocab[idx].meaning.length > 30 ? '…' : '');
+    btn.style.cssText = 'padding:.5rem .6rem;border:1.5px solid #d8e3f0;background:white;border-radius:8px;font-size:.78rem;cursor:pointer;text-align:left;transition:background .15s,border-color .15s;line-height:1.3;';
+    btn.onclick = () => checkMatch(idx, correct, btn);
+    container.appendChild(btn);
+  });
+}
+
+function checkMatch(chosen, correct, btn) {
+  const res = document.getElementById('match-result');
+  if (chosen === correct) {
+    res.textContent = '✅ Correct! Well done!';
+    res.style.color = '#2e7d32';
+    btn.style.background = '#e8f5e9'; btn.style.borderColor = '#4caf50';
+  } else {
+    res.textContent = `❌ Not quite! The answer: "${vocab[correct].meaning}"`;
+    res.style.color = '#c62828';
+    btn.style.background = '#fce8e8'; btn.style.borderColor = '#f44336';
+  }
+}
+
+// ── BASIC ENGLISH TEST ──
+const questions = [
+  {q:"What is the plural of 'child'?", opts:["childs","children","childes","child's"], ans:1},
+  {q:"Choose the correct sentence:", opts:["She go to school.","She goes to school.","She going to school.","She goed to school."], ans:1},
+  {q:"What does 'happy' mean?", opts:["Sad","Angry","Joyful","Tired"], ans:2},
+  {q:"Fill in the blank: 'I ___ a student.'", opts:["am","is","are","be"], ans:0},
+  {q:"Which word is an adjective?", opts:["Run","Quickly","Beautiful","Jump"], ans:2},
+  {q:"What is the opposite of 'big'?", opts:["Tall","Small","Heavy","Long"], ans:1},
+  {q:"Choose the correct question:", opts:["Where you live?","Where do you live?","Where does you live?","Where living you?"], ans:1},
+  {q:"What does 'tired' mean?", opts:["Happy","Hungry","Needing rest","Excited"], ans:2},
+  {q:"Which is a greeting?", opts:["Goodbye","Thank you","Hello","Sorry"], ans:2},
+  {q:"Fill in: 'There ___ two apples on the table.'", opts:["is","am","are","be"], ans:2},
+];
+
+let qIndex = 0, score = 0, answered = false;
+
+function startTest() {
+  qIndex = 0; score = 0; answered = false;
+  document.getElementById('test-start-screen').style.display = 'none';
+  document.getElementById('test-result-screen').style.display = 'none';
+  document.getElementById('test-question-screen').style.display = 'block';
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+  const q = questions[qIndex];
+  document.getElementById('q-num').textContent = `Question ${qIndex+1} of ${questions.length}`;
+  document.getElementById('q-score-live').textContent = `Score: ${score}`;
+  document.getElementById('progress-bar').style.width = `${(qIndex/questions.length)*100}%`;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-feedback').textContent = '';
+  const opts = document.getElementById('q-options');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.textContent = o;
+    btn.style.cssText = 'padding:.7rem 1rem;border:1.5px solid #d8e3f0;background:white;border-radius:8px;text-align:left;cursor:pointer;font-size:.9rem;transition:background .15s,border-color .15s;font-family:\'DM Sans\',sans-serif;';
+    btn.onmouseover = () => { if (!answered) btn.style.background = 'var(--light-blue)'; };
+    btn.onmouseout = () => { if (!answered) btn.style.background = 'white'; };
+    btn.onclick = () => answerQ(i, btn);
+    opts.appendChild(btn);
+  });
+}
+
+function answerQ(chosen, btn) {
+  if (answered) return;
+  answered = true;
+  const correct = questions[qIndex].ans;
+  const allBtns = document.querySelectorAll('#q-options button');
+  allBtns[correct].style.background = '#e8f5e9';
+  allBtns[correct].style.borderColor = '#4caf50';
+  if (chosen === correct) {
+    score++;
+    document.getElementById('q-feedback').textContent = '✅ Correct!';
+    document.getElementById('q-feedback').style.color = '#2e7d32';
+  } else {
+    btn.style.background = '#fce8e8'; btn.style.borderColor = '#f44336';
+    document.getElementById('q-feedback').textContent = `❌ Correct answer: "${questions[correct].opts[correct]}"`;
+    document.getElementById('q-feedback').style.color = '#c62828';
+  }
+  document.getElementById('q-score-live').textContent = `Score: ${score}`;
+  setTimeout(() => {
+    qIndex++;
+    if (qIndex < questions.length) showQuestion();
+    else showResult();
+  }, 1100);
+}
+
+function showResult() {
+  document.getElementById('test-question-screen').style.display = 'none';
+  document.getElementById('test-result-screen').style.display = 'block';
+  document.getElementById('progress-bar').style.width = '100%';
+  const pct = Math.round((score/questions.length)*100);
+  let emoji, msg;
+  if (pct >= 90) { emoji='🏆'; msg='Excellent! You have a great command of English!'; }
+  else if (pct >= 70) { emoji='🎉'; msg='Well done! Keep practising to improve further.'; }
+  else if (pct >= 50) { emoji='📚'; msg='Good effort! Join our English course to level up!'; }
+  else { emoji='💪'; msg='Don\'t give up! Our English for Beginners course is perfect for you!'; }
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-score').textContent = `${score} / ${questions.length} (${pct}%)`;
+  document.getElementById('result-msg').textContent = msg;
+}
+
+function restartTest() {
+  document.getElementById('test-result-screen').style.display = 'none';
+  document.getElementById('progress-bar').style.width = '0%';
+  startTest();
+}
+
+// Init flashcard on load
+document.addEventListener('DOMContentLoaded', () => showCard(0));
+
+const T = {
+  en: {
+    nav_games:"Games",
+    games_label:"Learn & Play", games_title:"English Learning Games",
+    games_intro:"Practice English vocabulary and test your skills with our fun interactive games.",
+    g1_title:"Vocabulary Flashcards", g1_sub:"Flip cards to learn new words",
+    g2_title:"Basic English Test", g2_sub:"10 questions — test your English!",
+    fc_tap:"Tap to flip", fc_prev:"Prev", fc_next:"Next", fc_match:"🎯 Match the word!",
+    test_desc:"Answer 10 questions covering vocabulary, grammar, and sentences. See your score at the end!",
+    test_start:"Start Test →", test_retry:"Try Again", nav_about:"About", nav_courses:"Courses", nav_why:"Why Us", nav_enrol:"Enrol Now",
+    hero_title:"Speak the World's <em>Languages</em>",
+    hero_sub:"Khushzabon Language School offers expert-led courses in English, Russian, and Chinese — plus school preparation programs for students of all ages.",
+    hero_btn1:"Explore Courses", hero_btn2:"Contact Us",
+    stat1:"Languages Taught", stat2:"Qualified Teachers", stat3a:"All", stat3b:"Ages Welcome",
+    about_label:"About Us", about_title:"Your Gateway to Global Communication",
+    about_intro:"Based in the heart of Dushanbe, Khushzabon is dedicated to empowering students with language skills that open doors to new opportunities.",
+    about_visual_sub:"Language School · Dushanbe",
+    about_p1:"At Khushzabon, we believe every person has the potential to become a confident multilingual communicator. Our small class sizes, experienced teachers, and structured programmes ensure rapid, lasting progress.",
+    about_p2:"Whether you're a complete beginner or preparing for academic exams, we have a course tailored to your goals.",
+    pill1:"Small Classes", pill2:"Expert Teachers", pill3:"Flexible Schedules", pill4:"All Levels", pill5:"Dushanbe Based",
+    courses_label:"Our Courses", courses_title:"Find the Right Course for You",
+    courses_intro:"From beginner English to school readiness, our programmes are designed for real results.",
+    c1_title:"English for Beginners", c1_desc:"Start from scratch and build confident everyday English communication skills through practical, engaging lessons.", c1_tag:"Beginner Friendly",
+    c2_title:"Russian Language Course", c2_desc:"Master the Russian language with structured grammar, vocabulary, and conversation practice.", c2_tag:"All Levels",
+    c3_title:"Chinese Language Course", c3_desc:"Learn Mandarin Chinese — one of the world's most spoken languages — from pronunciation to reading and writing.", c3_tag:"All Levels",
+    c4_title:"School Preparation", c4_desc:"Help your child succeed academically with our structured school prep programme covering core subjects and study skills.", c4_tag:"Children & Teens",
+    why_label:"Why Khushzabon", why_title:"The Smart Choice for Language Learning",
+    why_intro:"We combine modern teaching methods with a caring, supportive environment.",
+    w1_title:"Goal-Oriented Learning", w1_desc:"Every lesson is structured around your personal goals and measurable progress.",
+    w2_title:"Expert Instructors", w2_desc:"Our teachers are experienced, passionate, and trained in modern language pedagogy.",
+    w3_title:"Flexible Timetables", w3_desc:"Morning, afternoon, and evening classes to fit around your schedule.",
+    w4_title:"Real-World Focus", w4_desc:"Practical conversation skills you can use from day one, not just theory.",
+    ct_label:"Get in Touch", ct_title:"Ready to Start Learning?",
+    ct_intro:"Contact us today to enrol or ask any questions about our courses.",
+    ct_ph_lbl:"Phone / WhatsApp", ct_loc_lbl:"Location", ct_loc_val:"Dushanbe, Tajikistan",
+    ct_hrs_lbl:"Working Hours", ct_hrs_val:"Monday – Saturday: 8:00 AM – 8:00 PM",
+    ct_crs_lbl:"Courses Available", ct_crs_val:"English · Russian · Chinese · School Prep",
+    f_title:"Send Us a Message", f_name:"Full Name", f_name_ph:"Your name",
+    f_phone:"Phone Number", f_course:"Course of Interest", f_select:"Select a course",
+    f_msg:"Message (optional)", f_msg_ph:"Any questions or requests?", f_submit:"Send Message",
+    ft_tag:"Empowering students through language since day one.",
+    alert:"Thank you! We will contact you shortly."
+  },
+  ru: {
+    nav_games:"Игры",
+    games_label:"Учись и играй", games_title:"Игры для изучения английского",
+    games_intro:"Практикуйте словарный запас и проверьте свои знания с помощью наших интерактивных игр.",
+    g1_title:"Карточки со словами", g1_sub:"Переворачивайте карточки, чтобы учить слова",
+    g2_title:"Базовый тест по английскому", g2_sub:"10 вопросов — проверь свой английский!",
+    fc_tap:"Нажми, чтобы перевернуть", fc_prev:"Назад", fc_next:"Вперёд", fc_match:"🎯 Подбери слово!",
+    test_desc:"Ответьте на 10 вопросов по словарному запасу, грамматике и предложениям. Узнайте свой результат!",
+    test_start:"Начать тест →", test_retry:"Попробовать снова", nav_about:"О нас", nav_courses:"Курсы", nav_why:"Почему мы", nav_enrol:"Записаться",
+    hero_title:"Говорите на языках <em>мира</em>",
+    hero_sub:"Языковая школа Хушзабон предлагает курсы английского, русского и китайского языков, а также программы подготовки к школе для учеников всех возрастов.",
+    hero_btn1:"Наши курсы", hero_btn2:"Связаться с нами",
+    stat1:"Изучаемых языков", stat2:"Квалифицированных учителей", stat3a:"Все", stat3b:"возрасты",
+    about_label:"О нас", about_title:"Ваш путь к мировому общению",
+    about_intro:"Расположенная в сердце Душанбе, школа Хушзабон помогает студентам освоить языки, открывающие двери к новым возможностям.",
+    about_visual_sub:"Языковая школа · Душанбе",
+    about_p1:"В Хушзабон мы верим, что каждый человек способен стать уверенным многоязычным коммуникатором. Небольшие группы, опытные преподаватели и структурированные программы обеспечивают быстрый и стойкий прогресс.",
+    about_p2:"Независимо от того, начинаете ли вы с нуля или готовитесь к экзаменам, у нас есть курс для вас.",
+    pill1:"Малые группы", pill2:"Опытные преподаватели", pill3:"Гибкое расписание", pill4:"Все уровни", pill5:"Душанбе",
+    courses_label:"Наши курсы", courses_title:"Найдите подходящий курс",
+    courses_intro:"От начального английского до подготовки к школе — наши программы дают реальные результаты.",
+    c1_title:"Английский для начинающих", c1_desc:"Начните с нуля и уверенно общайтесь на английском через практические, увлекательные занятия.", c1_tag:"Для начинающих",
+    c2_title:"Курс русского языка", c2_desc:"Освойте русский язык с грамматикой, словарным запасом и разговорной практикой под руководством преподавателей.", c2_tag:"Все уровни",
+    c3_title:"Курс китайского языка", c3_desc:"Изучайте мандаринский китайский — один из самых распространённых языков мира — от произношения до чтения и письма.", c3_tag:"Все уровни",
+    c4_title:"Подготовка к школе", c4_desc:"Помогите вашему ребёнку добиться успеха с нашей программой, охватывающей основные предметы и учебные навыки.", c4_tag:"Дети и подростки",
+    why_label:"Почему Хушзабон", why_title:"Лучший выбор для изучения языков",
+    why_intro:"Мы сочетаем современные методы обучения с заботливой, поддерживающей атмосферой.",
+    w1_title:"Ориентация на результат", w1_desc:"Каждый урок построен вокруг ваших целей и измеримого прогресса.",
+    w2_title:"Опытные преподаватели", w2_desc:"Наши учителя опытны, увлечены своим делом и обучены современной педагогике.",
+    w3_title:"Гибкое расписание", w3_desc:"Утренние, дневные и вечерние занятия под ваш график.",
+    w4_title:"Практический подход", w4_desc:"Навыки разговорной речи, которые вы сможете применять с первого дня.",
+    ct_label:"Свяжитесь с нами", ct_title:"Готовы начать обучение?",
+    ct_intro:"Позвоните нам сегодня, чтобы записаться или задать вопросы о наших курсах.",
+    ct_ph_lbl:"Телефон / WhatsApp", ct_loc_lbl:"Адрес", ct_loc_val:"Душанбе, Таджикистан",
+    ct_hrs_lbl:"Часы работы", ct_hrs_val:"Понедельник – Суббота: 8:00 – 20:00",
+    ct_crs_lbl:"Доступные курсы", ct_crs_val:"Английский · Русский · Китайский · Подготовка к школе",
+    f_title:"Напишите нам", f_name:"Полное имя", f_name_ph:"Ваше имя",
+    f_phone:"Номер телефона", f_course:"Интересующий курс", f_select:"Выберите курс",
+    f_msg:"Сообщение (необязательно)", f_msg_ph:"Вопросы или пожелания?", f_submit:"Отправить",
+    ft_tag:"Помогаем студентам говорить на языках мира.",
+    alert:"Спасибо! Мы свяжемся с вами в ближайшее время."
+  },
+  tg: {
+    nav_games:"Бозиҳо",
+    games_label:"Омӯз ва бозӣ кун", games_title:"Бозиҳои омӯзиши забони англисӣ",
+    games_intro:"Луғатро машқ кунед ва дониши худро бо бозиҳои интерактивии мо санҷед.",
+    g1_title:"Корточкаҳои луғат", g1_sub:"Корточкаҳоро гардонед ва калимаҳо омӯзед",
+    g2_title:"Санҷиши асосии забони англисӣ", g2_sub:"10 савол — забони англисии худро санҷед!",
+    fc_tap:"Барои гардондан клик кунед", fc_prev:"Қаблӣ", fc_next:"Баъдӣ", fc_match:"🎯 Калимаро пайдо кунед!",
+    test_desc:"Ба 10 савол оид ба луғат, грамматика ва ҷумлаҳо ҷавоб диҳед. Натиҷаи худро бубинед!",
+    test_start:"Санҷишро оғоз кунед →", test_retry:"Дубора кӯшиш кунед", nav_about:"Дар бораи мо", nav_courses:"Курсҳо", nav_why:"Чаро мо", nav_enrol:"Сабт шавед",
+    hero_title:"Забонҳои <em>ҷаҳонро</em> омӯзед",
+    hero_sub:"Мактаби забонии Хушзабон курсҳои забони англисӣ, русӣ ва чинӣ, инчунин барномаҳои омодагӣ ба мактабро барои хонандагони ҳама синну сол пешниҳод мекунад.",
+    hero_btn1:"Курсҳоро бубинед", hero_btn2:"Бо мо тамос гиред",
+    stat1:"Забони таълим", stat2:"Омӯзгорони баландихтисос", stat3a:"Ҳама", stat3b:"синну сол",
+    about_label:"Дар бораи мо", about_title:"Дарвозаи шумо ба муошират бо ҷаҳон",
+    about_intro:"Дар дили Душанбе ҷойгиршуда, Хушзабон ба пешниҳоди малакаҳои забонӣ ба хонандагон бахшида шудааст.",
+    about_visual_sub:"Мактаби забон · Душанбе",
+    about_p1:"Мо дар Хушзабон боварем, ки ҳар кас метавонад муошири боэтимоди бисёрзабона гардад. Гурӯҳҳои хурд, омӯзгорони ботаҷриба ва барномаҳои сохторёфта пешравии зуд ва устуворро таъмин мекунанд.",
+    about_p2:"Хоҳ аз сифр оғоз кунед, хоҳ барои имтиҳонҳо омода шавед, курси мувофиқ барои шумо мавҷуд аст.",
+    pill1:"Гурӯҳҳои хурд", pill2:"Омӯзгорони ботаҷриба", pill3:"Ҷадвали чандир", pill4:"Ҳамаи сатҳҳо", pill5:"Дар Душанбе",
+    courses_label:"Курсҳои мо", courses_title:"Курси мувофибро интихоб кунед",
+    courses_intro:"Аз забони англисии ибтидоӣ то омодагӣ ба мактаб, барномаҳои мо натиҷаҳои воқеӣ медиҳанд.",
+    c1_title:"Забони англисӣ барои ибтидоиён", c1_desc:"Аз сифр оғоз кунед ва малакаҳои муоширати ҳаррӯзаи англисиро тавассути дарсҳои амалӣ инкишоф диҳед.", c1_tag:"Барои мубтадиён",
+    c2_title:"Курси забони русӣ", c2_desc:"Забони русиро бо грамматика, луғат ва машқи гуфтугӯ таҳти роҳнамоии омӯзгорон азхуд кунед.", c2_tag:"Ҳамаи сатҳҳо",
+    c3_title:"Курси забони чинӣ", c3_desc:"Забони мандаринии чиниро аз талаффуз то хондан ва навиштан омӯзед.", c3_tag:"Ҳамаи сатҳҳо",
+    c4_title:"Омодагӣ ба мактаб", c4_desc:"Ба фарзанди шумо дар муваффақияти таҳсилӣ кумак кунед бо барномаи мо.", c4_tag:"Кӯдакон ва наврасон",
+    why_label:"Чаро Хушзабон", why_title:"Интихоби беҳтарин барои омӯзиши забон",
+    why_intro:"Мо усулҳои муосири таълимро бо муҳити гармқалб ва дастгирикунанда мепайвандем.",
+    w1_title:"Таълими ҳадафнок", w1_desc:"Ҳар дарс дар атрофи ҳадафҳои шахсии шумо ва пешравии қобили андоза сохта шудааст.",
+    w2_title:"Омӯзгорони мутахассис", w2_desc:"Омӯзгорони мо ботаҷриба, ҳавасманд ва дар педагогикаи муосири забон омӯзондашуда ҳастанд.",
+    w3_title:"Ҷадвали чандир", w3_desc:"Дарсҳои субҳ, рӯзона ва бегоҳӣ барои мутобиқшавӣ бо ҷадвали шумо.",
+    w4_title:"Таваҷҷӯҳ ба ҳаёти воқеӣ", w4_desc:"Малакаҳои гуфтугӯии амалӣ, ки аз ҳамон рӯзи аввал истифода бурда мешаванд.",
+    ct_label:"Бо мо тамос гиред", ct_title:"Омодаи омӯзиш ҳастед?",
+    ct_intro:"Имрӯз ба мо занг занед то сабт шавед ё дар бораи курсҳои мо савол диҳед.",
+    ct_ph_lbl:"Телефон / WhatsApp", ct_loc_lbl:"Суроға", ct_loc_val:"Душанбе, Тоҷикистон",
+    ct_hrs_lbl:"Соатҳои кор", ct_hrs_val:"Душанбе – Шанбе: 8:00 – 20:00",
+    ct_crs_lbl:"Курсҳои мавҷуд", ct_crs_val:"Англисӣ · Русӣ · Чинӣ · Омодагӣ ба мактаб",
+    f_title:"Ба мо паём фиристед", f_name:"Номи пурра", f_name_ph:"Номи шумо",
+    f_phone:"Рақами телефон", f_course:"Курси мавриди таваҷҷӯҳ", f_select:"Курс интихоб кунед",
+    f_msg:"Паём (ихтиёрӣ)", f_msg_ph:"Саволҳо ё хоҳишҳо?", f_submit:"Фиристодан",
+    ft_tag:"Хонандагонро тавассути забон тавонманд мекунем.",
+    alert:"Ташаккур! Мо ба зудӣ бо шумо тамос мегирем."
+  }
+};
+
+let lang = 'en';
+
+function setLang(l) {
+  lang = l;
+  const t = T[l];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (t[k] !== undefined) el.innerHTML = t[k];
+  });
+  // placeholders
+  const namePh = document.getElementById('f-name-ph');
+  const msgPh = document.getElementById('f-msg-ph');
+  if (namePh) namePh.placeholder = t.f_name_ph;
+  if (msgPh) msgPh.placeholder = t.f_msg_ph;
+  // active button
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim().toLowerCase() === l);
+  });
+  document.documentElement.lang = l === 'tg' ? 'tg' : l;
+}
+
+function handleSubmit() {
+  alert(T[lang].alert);
+}
+</script>
+</body>
+</html>
